@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Registration - MedVault</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="auth-style.css">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <h1><a href="index.html">MedVault</a></h1>
+            <h2>Doctor Registration</h2>
+            
+            <form id="doctor-register-form">
+                <div class="form-group">
+                    <label for="first-name">First Name</label>
+                    <input type="text" id="first-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="last-name">Last Name</label>
+                    <input type="text" id="last-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="gender">Gender</label>
+                    <select id="gender" required>
+                        <option value="">Select...</option>
+                        <option value="MALE">Male</option>
+                        <option value="FEMALE">Female</option>
+                        <option value="OTHER">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="dob">Date of Birth</label>
+                    <input type="date" id="dob" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="specialization">Specialization</label>
+                    <select id="specialization" required>
+                        <option value="">Select specialization...</option>
+                        <option value="CARDIO">Cardiologist</option>
+                        <option value="DERMA">Dermatologist</option>
+                        <option value="NEURO">Neurologist</option>
+                        <option value="ORTHO">Orthopedic</option>
+                        <option value="PEDIA">Pediatrician</option>
+                        <option value="GP">General Physician</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="license-no">License No</label>
+                    <input type="text" id="license-no" placeholder="e.g., A-12345" required>
+                </div>
+                <div class="form-group">
+                    <label for="hospital-name">Hospital Name</label>
+                    <input type="text" id="hospital-name" placeholder="e.g., City Central Hospital" required>
+                </div>
+                
+                <p id="error-message" class="error-message"></p>
+                <button type="submit" class="btn">Register</button>
+            </form>
+            
+            <p class="auth-switch">Already have an account? <a href="login.html">Login</a></p>
+        </div>
+    </div>
+    <script src="auth.js"></script>
+</body>
+</html>

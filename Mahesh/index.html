@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedVault - Secure Health Management</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script> 
+
+    <link rel="stylesheet" href="landing-style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container">
+            <a href="index.html" class="nav-logo">MedVault</a>
+            <nav class="nav-links">
+                <a href="#features">Features</a>
+                <a href="doctor-register.html">For Doctors</a>
+                <a href="patient-register.html">For Patients</a>
+            </nav>
+            <div class="nav-auth">
+                <a href="login.html" class="btn btn-outline">Login</a>
+                <a href="patient-register.html" class="btn btn-primary">Sign Up</a>
+            </div>
+            <button class="mobile-nav-toggle" aria-label="Toggle navigation">&#9776;</button>
+        </div>
+    </header>
+    <div class="mobile-nav">
+        <a href="#features">Features</a>
+        <a href="doctor-register.html">For Doctors</a>
+        <a href="patient-register.html">For Patients</a>
+        <a href="login.html" class="btn btn-outline">Login</a>
+        <a href="patient-register.html" class="btn btn-primary">Sign Up</a>
+    </div>
+
+    <main>
+
+        <section class="hero">
+            <div class="container hero-content">
+                <div class="hero-text">
+                    <h1>Smart, Secure Healthcare. All in One Place.</h1>
+                    <p>MedVault connects patients and doctors with a seamless, secure platform for appointments, records, and world-class care.</p>
+                    <div class="hero-buttons">
+                        <a href="patient-register.html" class="btn btn-primary btn-large">Book an Appointment</a>
+                        <a href="doctor-register.html" class="btn btn-outline btn-large">Join as a Doctor</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="Gemini_Generated_Image_9f0r749f0r749f0r.png" alt="Friendly team of doctors at MedVault">
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="features">
+            <div class="container">
+                <h2>Your Complete Health Hub</h2>
+                <p class="section-subtitle">Everything you need to manage your health with confidence.</p>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <i class="fas fa-calendar-check"></i>
+                        <h3>Easy Appointments</h3>
+                        <p>Find top doctors, book appointments, and manage your schedule with just a few clicks.</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-file-medical-alt"></i>
+                        <h3>Secure Health Records</h3>
+                        <p>Access your complete medical history, prescriptions, and lab results securely, anytime.</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-user-md"></i>
+                        <h3>Expert Doctor Tools</h3>
+                        <p>A powerful dashboard for doctors to manage patients, schedules, and medical records.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-split">
+            <div class="container cta-container">
+                <div class="cta-image">
+                    <img src="Gemini_Generated_Image_9f0r749f0r749f0r (1).png" alt="Patient booking an appointment from home">
+                </div>
+                <div class="cta-text">
+                    <h2>For Patients</h2>
+                    <h3>Take Control of Your Health</h3>
+                    <p>Join as a patient to securely manage your appointments, view your medical history, and connect with your doctors all from one simple dashboard.</p>
+                    <a href="patient-register.html" class="btn btn-primary">Get Started Now</a>
+                </div>
+            </div>
+        </section>
+        
+        <section class="cta-split cta-reverse">
+            <div class="container cta-container">
+                <div class="cta-image">
+                    <img src="Gemini_Generated_Image_bpnqcbbpnqcbbpnq.png" alt="Doctor managing patient data on MedVault">
+                </div>
+                <div class="cta-text">
+                    <h2>For Doctors</h2>
+                    <h3>Streamline Your Practice</h3>
+                    <p>Join MedVault to manage your schedule, access patient records, and provide seamless care. Focus on what matters most—your patients.</p>
+                    <a href="doctor-register.html" class="btn btn-primary">Join Our Network</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 MedVault. All rights reserved.</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Simple mobile nav toggle
+        const toggleBtn = document.querySelector('.mobile-nav-toggle');
+        const mobileNav = document.querySelector('.mobile-nav');
+        toggleBtn.addEventListener('click', () => {
+            mobileNav.classList.toggle('open');
+        });
+    </script>
+
+</body>
+</html>
