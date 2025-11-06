@@ -168,3 +168,24 @@ tbody tr:hover { background-color: var(--light-bg); }
     .form-group.align-right { align-items: stretch; }
     .form-group.align-right .btn { width: 100%; }
 }
+.btn-accept {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn-reject {
+    background-color: #f44336;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn-accept:hover, .btn-reject:hover {
+   opacity: 0.8;
+}

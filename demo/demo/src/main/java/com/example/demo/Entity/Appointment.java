@@ -1,6 +1,6 @@
 package com.example.demo.Entity;
 
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 import java.time.LocalTime;
 
 import com.example.demo.Enum.Status;
@@ -26,7 +26,7 @@ public class Appointment {
 		super();
 	}
 
-	public Appointment(Long id, User patient, User doctor, LocalDateTime appointmentDate,  LocalTime time, String reason,
+	public Appointment(Long id, User patient, User doctor, LocalDate appointmentDate,  LocalTime time, String reason,
 			Status status) {
 		super();
 		this.id = id;
@@ -52,7 +52,7 @@ public class Appointment {
     private User doctor;
 
     @Column(name = "appointment_date", nullable = false)
-    private LocalDateTime appointmentDate;
+    private LocalDate appointmentDate;
     private LocalTime time;
 
     private String reason;
@@ -86,11 +86,11 @@ public class Appointment {
 		this.doctor = doctor;
 	}
 
-	public LocalDateTime getAppointmentDate() {
+	public LocalDate getAppointmentDate() {
 		return appointmentDate;
 	}
 
-	public void setAppointmentDate(LocalDateTime appointmentDate) {
+	public void setAppointmentDate(LocalDate appointmentDate) {
 		this.appointmentDate = appointmentDate;
 	}
 

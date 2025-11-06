@@ -1,5 +1,6 @@
 package com.example.demo.Service;
 
+
 import java.util.List;
 import java.util.Optional;
 
@@ -11,6 +12,7 @@ import com.example.demo.Entity.Appointment;
 import com.example.demo.Entity.Doctor;
 import com.example.demo.Entity.Patient;
 import com.example.demo.Entity.User;
+import com.example.demo.Enum.Status;
 import com.example.demo.Repository.AppointmentRepository;
 import com.example.demo.Repository.DoctorRepository;
 import com.example.demo.Repository.PatientRepository;
@@ -70,6 +72,19 @@ private final PatientRepository patientRepository;
 	       }
 	       return appointments;
 
+	}
+	public Appointment updateAppointmentStatus(Long id, Status status, String jwt) {
+		// TODO Auto-generated method stub
+String email = jwtService.getUserNameFromJwt(jwt);
+Doctor doctor = doctorRepository.findByEmail(email).orElseThrow(()-> new RuntimeException("doctor not found"));
+Appointment appointment = appointmentRepository.findById(id).orElseThrow(()-> new RuntimeException("appointment not found"));
+if(!appointment.getDoctor().getId().equals(doctor.getId())) {
+	throw new RuntimeException("you are not authorized to update this appointment");
+	
+}
+appointment.setStatus(status);
+return appointmentRepository.save(appointment);
+		
 	}
 
 }

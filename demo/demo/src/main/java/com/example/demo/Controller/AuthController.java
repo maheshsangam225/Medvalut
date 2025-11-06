@@ -1,4 +1,7 @@
 package com.example.demo.Controller;
+import java.util.Objects;
+import java.util.stream.Stream;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -65,7 +68,7 @@ public  class AuthController {
         try {
         	Authentication authentication = authenticationManager.authenticate(authToken);
         	
-            User user = doctorRepository.findByEmail(loginDTO.getEmail()).orElseThrow(() -> new RuntimeException("user not found"));
+            User user = Stream.of(doctorRepository.findByEmail(loginDTO.getEmail()).orElse(null), patientRepository.findByEmail(loginDTO.getEmail()).orElse(null)).filter(Objects::nonNull).findFirst().orElseThrow(()->new RuntimeException("user not found"));
 
             String token = jwtService.GenerateToken(authentication);
             String username = user.getFirstName();

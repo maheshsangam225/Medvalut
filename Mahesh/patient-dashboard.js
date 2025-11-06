@@ -175,15 +175,16 @@ document.addEventListener('DOMContentLoaded', () => {
                 method: 'GET',
                 headers: { 'Authorization': `Bearer ${TOKEN}` }
             });
+            
 
             if (!response.ok) {
                 throw new Error('Could not load doctor list.');
             }
             
             allDoctors = await response.json(); // Store the full list
-            
+            console.log("Fetched doctors:", allDoctors);
             // Get unique specializations from the doctor list
-            const specializations = [...new Set(allDoctors.map(doc => doc.specialization))];
+            const specializations = [...new Set(allDoctors.map(doc => doc.specialisation))];
             
             specializationSelect.innerHTML = '<option value="">Select a specialization...</option>'; // Clear loading text
             
@@ -210,7 +211,7 @@ document.addEventListener('DOMContentLoaded', () => {
         
         if (selectedSpec) {
             // Filter the stored doctor list
-            const filteredDoctors = allDoctors.filter(doc => doc.specialization === selectedSpec);
+            const filteredDoctors = allDoctors.filter(doc => doc.specialisation === selectedSpec);
             
             // Populate the doctor dropdown
             filteredDoctors.forEach(doc => {
@@ -241,7 +242,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 doctor: { 
                     id: selectedDoctorId // Send the ID from the dropdown
                 },
-                date: document.getElementById('appointment-date').value,
+                appointmentDate: document.getElementById('appointment-date').value,
                 time: document.getElementById('appointment-time').value,
                 reason: document.getElementById('appointment-reason').value,
                 status: 'PENDING'

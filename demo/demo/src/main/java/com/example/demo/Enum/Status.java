@@ -2,7 +2,7 @@ package com.example.demo.Enum;
 
 public enum Status {
 		PENDING,
-		ACCEPTED,
+		CONFIRMED,
 		REJECTED,
 		COMPLETED
 }
