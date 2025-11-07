@@ -4,7 +4,6 @@
     <fullyQualifiedTypeName name="org.springframework.web.bind.annotation.RequestMapping"/>
     <fullyQualifiedTypeName name="org.springframework.stereotype.Service"/>
     <fullyQualifiedTypeName name="com.example.demo.Repository.AppointmentRepository"/>
-    <fullyQualifiedTypeName name="com.example.demo.Service.JwtService"/>
     <fullyQualifiedTypeName name="javax.management.RuntimeErrorException"/>
     <fullyQualifiedTypeName name="jakarta.validation.Payload"/>
     <fullyQualifiedTypeName name="java.math.BigDecimal"/>
@@ -29,7 +28,6 @@
     <fullyQualifiedTypeName name="com.example.demo.Service.DoctorService"/>
     <fullyQualifiedTypeName name="lombok.EqualsAndHashCode"/>
     <fullyQualifiedTypeName name="java.util.List"/>
-    <fullyQualifiedTypeName name="com.example.demo.Entity.Doctor"/>
     <fullyQualifiedTypeName name="com.example.demo.Repository.UserRepository"/>
     <fullyQualifiedTypeName name="com.example.demo.Entity.User"/>
     <fullyQualifiedTypeName name="java.util.Optional"/>
@@ -50,14 +48,16 @@
     <fullyQualifiedTypeName name="org.springframework.web.bind.annotation.RequestParam"/>
     <fullyQualifiedTypeName name="java.io.ObjectInputFilter.Status"/>
     <fullyQualifiedTypeName name="org.springframework.web.bind.annotation.RequestHeader"/>
-    <fullyQualifiedTypeName name="org.springframework.http.ResponseEntity"/>
-    <fullyQualifiedTypeName name="org.springframework.http.HttpStatus"/>
-    <fullyQualifiedTypeName name="com.example.demo.Repository.DoctorRepository"/>
     <fullyQualifiedTypeName name="com.example.demo.Entity.Appointment"/>
-    <fullyQualifiedTypeName name="java.lang.RuntimeException"/>
     <fullyQualifiedTypeName name="com.example.demo.Enum.Status"/>
-    <fullyQualifiedTypeName name="java.lang.String"/>
     <fullyQualifiedTypeName name="lombok.Data"/>
     <fullyQualifiedTypeName name="lombok.NoArgsConstructor"/>
     <fullyQualifiedTypeName name="lombok.AllArgsConstructor"/>
+    <fullyQualifiedTypeName name="com.example.demo.Service.JwtService"/>
+    <fullyQualifiedTypeName name="java.lang.String"/>
+    <fullyQualifiedTypeName name="com.example.demo.Repository.DoctorRepository"/>
+    <fullyQualifiedTypeName name="com.example.demo.Entity.Doctor"/>
+    <fullyQualifiedTypeName name="java.lang.RuntimeException"/>
+    <fullyQualifiedTypeName name="org.springframework.http.ResponseEntity"/>
+    <fullyQualifiedTypeName name="org.springframework.http.HttpStatus"/>
 </qualifiedTypeNameHistroy>
