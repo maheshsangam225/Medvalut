@@ -1,5 +1,5 @@
 // dashboard.js
-const API_BASE_URL = "http://localhost:8080/api"; // change to your backend URL
+const API_BASE_URL = `http://localhost:8080/api`; // change to your backend URL
 let TOKEN = localStorage.getItem("token");
 let USER = JSON.parse(localStorage.getItem("user"));
 
@@ -22,7 +22,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const profileAvatar = document.getElementById("profile-avatar");
 
   if (welcomeMessage && USER.firstName) {
-    welcomeMessage.textContent = Welcome, `${USER.firstName}!`;
+    welcomeMessage.textContent = `Welcome, ${USER.firstName}!`;
   }
   if (profileAvatar) {
     profileAvatar.textContent = USER.firstName ? USER.firstName[0].toUpperCase() : "U";

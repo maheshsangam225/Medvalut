@@ -2,7 +2,7 @@
 document.addEventListener('DOMContentLoaded', () => {
     
     // --- API Base URL ---
-    const API_URL = 'http://localhost:8080/api/auth'; // Your Spring Boot URL
+    const API_URL = `http://localhost:8080/api/auth`; // Your Spring Boot URL
 
     // Get all three possible forms
     const loginForm = document.getElementById('login-form');
@@ -123,10 +123,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 // Save user info (token, role, username) to localStorage
                 localStorage.setItem('token', loginData.token);
-localStorage.setItem('user', JSON.stringify({
-  firstName: loginData.firstName,
-  role: loginData.role
-}));
+                localStorage.setItem('user', JSON.stringify({
+                firstName: loginData.firstName,
+                 role: loginData.role
+                 }));
 
                 // REDIRECT based on the ROLE from the server
                 if (loginData.role === 'ROLE_PATIENT') {

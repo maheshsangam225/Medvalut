@@ -93,48 +93,20 @@
               </tbody>
             </table>
           </div>
+        
         </section>
+
       </section>
     </main>
   </div>
+
 
   <!-- JS Files -->
   <script>const expectedRole = 'ROLE_DOCTOR';</script>
   <script src="dashboard.js"></script>
   <script src="doctor-dashboard.js"></script>
 
-  <script>
-    // --- Show recent 5 appointments ---
-    document.addEventListener('DOMContentLoaded', async () => {
-      if (typeof TOKEN === 'undefined') return;
 
-      const recentBody = document.getElementById('recent-appointments');
-      try {
-        const res = await fetch(`${API_BASE_URL}/appointments/doctor`, {
-          headers: { Authorization: `Bearer ${TOKEN}` },
-        });
-        if (!res.ok) throw new Error('Failed to fetch appointments');
-        const data = await res.json();
-
-        const latest = data.slice(0, 5);
-        if (latest.length === 0) {
-          recentBody.innerHTML = '<tr><td colspan="4">No recent appointments.</td></tr>';
-          return;
-        }
-
-        recentBody.innerHTML = latest.map(a => `
-          <tr>
-            <td>${a.patient ? a.patient.firstName + " " + a.patient.lastName : "N/A"}</td>
-            <td>${a.appointmentDate || "N/A"}</td>
-            <td>${a.time || "N/A"}</td>
-            <td><span class="status status-${a.status.toLowerCase()}">${a.status}</span></td>
-          </tr>
-        `).join('');
-      } catch (err) {
-        recentBody.innerHTML = <tr><td colspan="4" style="color:red">${err.message}</td></tr>;
-      }
-    });
-  </script>
-
+  
 </body>
 </html>

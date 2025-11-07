@@ -15,6 +15,7 @@
       <header class="sidebar-header">
         <h1 class="logo">MedVault</h1>
       </header>
+
       <nav class="sidebar-nav">
         <ul>
           <li><a href="patient-dashboard.html" class="active"><i class="fas fa-th-large"></i> Dashboard</a></li>
@@ -27,6 +28,7 @@
           <li><a href="#"><i class="fas fa-exclamation-triangle"></i> Emergency Req</a></li>
         </ul>
       </nav>
+
       <footer class="sidebar-footer">
         <a href="#" class="logout-link"><i class="fas fa-sign-out-alt"></i> Logout</a>
       </footer>
@@ -57,41 +59,43 @@
       <div class="summary-grid">
         <div class="summary-card">
           <h3>Upcoming Appointments</h3>
-          <p id="upcoming-count">Loading...</p>
+          <p id="upcoming-count">0</p>
         </div>
         <div class="summary-card">
           <h3>Pending Requests</h3>
-          <p id="pending-count">Loading...</p>
+          <p id="pending-count">0</p>
         </div>
         <div class="summary-card">
           <h3>Confirmed</h3>
-          <p id="confirmed-count">Loading...</p>
+          <p id="confirmed-count">0</p>
         </div>
       </div>
+
+      <!-- Recent Appointments Section -->
+      <section class="card">
+        <h3>Recent Appointments</h3>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Doctor</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="recent-appointments">
+              <tr><td colspan="4">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
     </main>
   </div>
 
+  <!-- Scripts -->
   <script>const expectedRole = 'ROLE_PATIENT';</script>
   <script src="dashboard.js"></script>
-  <script>
-    // Small script for dashboard summary
-    document.addEventListener("DOMContentLoaded", async () => {
-      if (typeof TOKEN === "undefined") return;
-
-      try {
-        const res = await fetch(`${API_BASE_URL}/appointments/patient`, {
-          headers: { Authorization: `Bearer ${TOKEN}` },
-        });
-        const data = await res.json();
-        document.getElementById("upcoming-count").textContent = data.filter(a => a.status === "CONFIRMED").length || 0;
-        document.getElementById("pending-count").textContent = data.filter(a => a.status === "PENDING").length || 0;
-        document.getElementById("confirmed-count").textContent = data.length || 0;
-      } catch (e) {
-        document.getElementById("upcoming-count").textContent = "0";
-        document.getElementById("pending-count").textContent = "0";
-        document.getElementById("confirmed-count").textContent = "0";
-      }
-    });
-  </script>
+  <script src="patient-dashboard.js" defer></script>
 </body>
 </html>

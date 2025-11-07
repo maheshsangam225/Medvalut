@@ -13,9 +13,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (!response.ok) throw new Error(await response.text());
       const appointments = await response.json();
+      console.log("Appointments fetched:", appointments);
       renderAppointments(appointments);
     } catch (error) {
-      tbody.innerHTML = <tr><td colspan="5" style="color:red;">${error.message}</td></tr>;
+      tbody.innerHTML = `<tr><td colspan="5" style="color:red;">${error.message}</td></tr>`;
     }
   }
 
@@ -37,7 +38,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <button class="btn-reject" data-id="${app.id}">Reject</button>
         `;
       } else {
-        actions = <span class="status status-${app.status.toLowerCase()}">${app.status}</span>;
+        actions = `<span class="status status-${app.status.toLowerCase()}">${app.status}</span>`;
       }
 
       tbody.innerHTML += `
