@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - MedVault</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script> 
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        
+        <aside id="sidebar-container" class="sidebar">
+            </aside>
+
+        <main class="main-content">
+            <header class="main-header">
+                <div class="menu-toggle-btn"><i class="fas fa-bars"></i></div>
+                <h2>My Profile</h2>
+                <div class="user-profile">
+                    <span id="welcome-message">...</span>
+                    <div id="profile-avatar" class="profile-avatar">U</div>
+                </div>
+            </header>
+
+            <div class="page-content">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>My Details</h3>
+                        <button id="edit-profile-btn" class="btn btn-secondary-outline">
+                            <i class="fas fa-pencil-alt"></i> Edit Profile
+                        </button>
+                    </div>
+                    
+                    <div id="profile-loading">
+                        <p>Loading your profile...</p>
+                    </div>
+                    
+                    <div id="profile-view-mode" class="form-grid" style="display: none;">
+                        <div class="profile-field"><label>First Name</label><span id="prof-first-name"></span></div>
+                        <div class="profile-field"><label>Last Name</label><span id="prof-last-name"></span></div>
+                        <div class="profile-field"><label>Email</label><span id="prof-email"></span></div>
+                        <div class="profile-field"><label>Date of Birth</label><span id="prof-dob"></span></div>
+                        <div class="profile-field"><label>Gender</label><span id="prof-gender"></span></div>
+                        
+                        <div id="patient-view-fields" class="profile-subgrid">
+                            <div class="profile-field"><label>Phone</label><span id="prof-phone"></span></div>
+                            <div class="profile-field"><label>Emergency Contact</label><span id="prof-emergency-contact"></span></div>
+                            <div class="profile-field full-width"><label>Address</label><span id="prof-address"></span></div>
+                        </div>
+                        
+                        <div id="doctor-view-fields" class="profile-subgrid">
+                            <div class="profile-field"><label>Specialization</label><span id="prof-specialization"></span></div>
+                            <div class="profile-field"><label>License No.</label><span id="prof-license-no"></span></div>
+                            <div class="profile-field"><label>Hospital Name</label><span id="prof-hospital-name"></span></div>
+                        </div>
+                    </div>
+
+                    <form id="profile-edit-mode" class="form-grid" style="display: none;">
+                        <div class="form-group"><label for="edit-first-name">First Name</label><input type="text" id="edit-first-name"></div>
+                        <div class="form-group"><label for="edit-last-name">Last Name</label><input type="text" id="edit-last-name"></div>
+                        <div class="form-group"><label for="edit-dob">Date of Birth</label><input type="date" id="edit-dob"></div>
+                        <div class="form-group"><label for="edit-gender">Gender</label>
+                            <select id="edit-gender">
+                                <option value="MALE">Male</option>
+                                <option value="FEMALE">Female</option>
+                                <option value="OTHER">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div id="patient-edit-fields" class="profile-subgrid">
+                            <div class="form-group"><label for="edit-phone">Phone</label><input type="tel" id="edit-phone"></div>
+                            <div class="form-group"><label for="edit-emergency-contact">Emergency Contact</label><input type="tel" id="edit-emergency-contact"></div>
+                            <div class="form-group full-width"><label for="edit-address">Address</label><textarea id="edit-address" rows="3"></textarea></div>
+                        </div>
+                        
+                        <div id="doctor-edit-fields" class="profile-subgrid">
+                            <div class_name="form-group"><label for="edit-specialization">Specialization</label><input type="text" id="edit-specialization" readonly></div>
+                            <div class="form-group"><label for="edit-license-no">License No.</label><input type="text" id="edit-license-no" readonly></div>
+                            <div class="form-group"><label for="edit-hospital-name">Hospital Name</label><input type="text" id="edit-hospital-name"></div>
+                        </div>
+                        
+                        <div class="form-group full-width form-actions">
+                            <button type="button" id="cancel-edit-btn" class="btn btn-secondary-outline">Cancel</button>
+                            <button type="submit" id="save-profile-btn" class="btn btn-primary">Save Changes</button>
+                        </div>
+                        <p id="profile-error" class="error-message" style="display: none;"></p>
+                    </form>
+
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script> const expectedRole = ''; </script>
+    <script src="dashboard.js"></script>
+    <script src="my-profile.js"></script>
+</body>
+</html>

@@ -189,3 +189,84 @@ tbody tr:hover { background-color: var(--light-bg); }
 .btn-accept:hover, .btn-reject:hover {
    opacity: 0.8;
 }
+
+
+/* ADD THESE STYLES to the end of your style.css file */
+
+/* Card Header with Edit Button */
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1rem;
+}
+
+.card-header h3 {
+    margin: 0;
+}
+
+/* Profile View Mode */
+.profile-field {
+    margin-bottom: 1rem;
+}
+
+.profile-field label {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--text-light);
+    display: block;
+    margin-bottom: 0.25rem;
+}
+
+.profile-field span {
+    font-size: 1.1rem;
+    color: var(--text-dark);
+}
+
+/* Subgrid for role-specific fields */
+.profile-subgrid {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.25rem;
+    border-top: 1px dashed var(--border-color);
+    margin-top: 1rem;
+    padding-top: 1rem;
+}
+
+/* Form Actions (Save/Cancel buttons) */
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    border-top: 1px solid var(--border-color);
+    padding-top: 1.5rem;
+    margin-top: 1rem;
+}
+
+/* Secondary Button Style (for Cancel) */
+.btn-secondary-outline {
+    padding: 0.75rem 1.5rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    background: transparent;
+    color: var(--secondary-color);
+    border: 2px solid var(--secondary-color);
+}
+.btn-secondary-outline:hover {
+    background: var(--secondary-color);
+    color: var(--white);
+}
+
+/* Make readonly fields look disabled */
+input:read-only {
+    background-color: var(--light-bg);
+    cursor: not-allowed;
+    opacity: 0.7;
+}
