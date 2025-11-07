@@ -122,9 +122,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 const loginData = await response.json(); // This is your LoginResponseDTO
 
                 // Save user info (token, role, username) to localStorage
-                localStorage.setItem('medvault-token', loginData.token);
-                localStorage.setItem('medvault-role', loginData.role);
-                localStorage.setItem('medvault-username', loginData.firstName); 
+                localStorage.setItem('token', loginData.token);
+localStorage.setItem('user', JSON.stringify({
+  firstName: loginData.firstName,
+  role: loginData.role
+}));
 
                 // REDIRECT based on the ROLE from the server
                 if (loginData.role === 'ROLE_PATIENT') {

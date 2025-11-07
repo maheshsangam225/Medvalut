@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Appointments - MedVault</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet" />
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <header class="sidebar-header">
+        <h1 class="logo">MedVault</h1>
+      </header>
+      <nav class="sidebar-nav">
+        <ul>
+          <li><a href="patient-dashboard.html"><i class="fas fa-th-large"></i> Dashboard</a></li>
+          <li><a href="my-profile.html"><i class="fas fa-user"></i> My Profile</a></li>
+          <li><a href="patient-appointments.html" class="active"><i class="fas fa-calendar-check"></i> Appointments</a></li>
+          <li><a href="#"><i class="fas fa-prescription-bottle-alt"></i> Prescriptions</a></li>
+          <li><a href="#"><i class="fas fa-file-medical"></i> Health Record</a></li>
+          <li><a href="#"><i class="fas fa-star"></i> Reviews</a></li>
+          <li><a href="#"><i class="fas fa-file-invoice"></i> Document Permission</a></li>
+          <li><a href="#"><i class="fas fa-exclamation-triangle"></i> Emergency Req</a></li>
+        </ul>
+      </nav>
+      <footer class="sidebar-footer">
+        <a href="#" class="logout-link"><i class="fas fa-sign-out-alt"></i> Logout</a>
+      </footer>
+    </aside>
+
+    <main class="main-content">
+      <header class="main-header">
+        <h2>Appointments</h2>
+        <div class="user-profile">
+          <span id="welcome-message">Welcome...</span>
+          <div id="profile-avatar" class="profile-avatar">P</div>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <section class="card">
+          <h3>Book Appointment</h3>
+          <form id="book-appointment-form" class="form-grid">
+            <div class="form-group">
+              <label for="specialization-select">Specialization</label>
+              <select id="specialization-select" required>
+                <option value="">Loading...</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="doctor-select">Doctor</label>
+              <select id="doctor-select" required disabled>
+                <option value="">Select specialization first</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="appointment-date">Date</label>
+              <input type="date" id="appointment-date" required>
+            </div>
+            <div class="form-group">
+              <label for="appointment-time">Time</label>
+              <input type="time" id="appointment-time" required>
+            </div>
+            <div class="form-group full-width">
+              <label for="appointment-reason">Reason</label>
+              <input type="text" id="appointment-reason" placeholder="e.g., General Checkup" required>
+            </div>
+            <div class="form-group full-width align-right">
+              <button type="submit" class="btn btn-primary">Book Appointment</button>
+            </div>
+            <p id="book-error" class="error-message" style="display:none;"></p>
+          </form>
+        </section>
+
+        <section class="card">
+          <h3>My Appointments</h3>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Doctor</th>
+                  <th>Date</th>
+                  <th>Time</th>
+                  <th>Reason</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="appointments-tbody">
+                <tr><td colspan="5">Loading appointments...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>const expectedRole = 'ROLE_PATIENT';</script>
+  <script src="dashboard.js"></script>
+  <script src="patient-dashboard.js"></script>
+</body>
+</html>
