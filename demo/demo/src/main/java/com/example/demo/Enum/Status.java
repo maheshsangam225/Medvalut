@@ -4,5 +4,8 @@ public enum Status {
 		PENDING,
 		CONFIRMED,
 		REJECTED,
-		COMPLETED
+		COMPLETED,
+		NO_SHOW,
+		RESPONDED,
+		RESOLVED
 }

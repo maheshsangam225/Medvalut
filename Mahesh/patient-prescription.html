@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Prescriptions - MedVault</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <header class="sidebar-header">
+            <h1 class="logo">MedVault</h1>
+        </header>
+
+        <nav class="sidebar-nav">
+            <ul>
+                <li><a href="patient-dashboard.html"><i class="fas fa-th-large"></i> Dashboard</a></li>
+                <li><a href="my-profile.html"><i class="fas fa-user"></i> My Profile</a></li>
+                <li><a href="patient-appointments.html"><i class="fas fa-calendar-check"></i> Appointments</a></li>
+                <li><a href="patient-prescriptions.html" class="active"><i class="fas fa-prescription-bottle-alt"></i> Prescriptions</a></li>
+            <li><a href="patient-health-record.html"><i class="fas fa-file-medical"></i> Health Record</a></li>
+          <li><a href="patient-reviews.html"><i class="fas fa-star"></i> Reviews</a></li>
+          <li><a href="#"><i class="fas fa-file-invoice"></i> Document Permission</a></li>
+          <li><a href="patient-emergency.html"><i class="fas fa-exclamation-triangle"></i> Emergency Req</a></li>
+        
+            </ul>
+
+        </nav>
+
+        <footer class="sidebar-footer">
+            <a href="#" class="logout-link"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </footer>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="main-header">
+            <div class="menu-toggle-btn"><i class="fas fa-bars"></i></div>
+            <h2>My Prescriptions</h2>
+
+            <div class="user-profile">
+                <span id="welcome-message">Welcome...</span>
+                <div id="profile-avatar" class="profile-avatar">P</div>
+            </div>
+        </header>
+
+        <!-- Hero Banner -->
+        <section class="page-hero">
+            <div class="hero-text">
+                <h2>Your Prescriptions</h2>
+                <p>Find all your prescribed medications from your doctors.</p>
+            </div>
+        </section>
+
+        <!-- Prescription List -->
+        <section class="card">
+            <h3>Prescription History</h3>
+            <div id="prescription-list">Loading...</div>
+        </section>
+
+    </main>
+</div>
+
+<script src="dashboard.js"></script>
+<script src="patient-prescriptions.js"></script>
+
+</body>
+</html>

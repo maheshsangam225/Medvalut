@@ -8,81 +8,133 @@
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet" />
   <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
   <link rel="stylesheet" href="style.css" />
+
+  <style>
+      .modal {
+          position: fixed;
+          top: 0; left: 0;
+          width: 100%; height: 100%;
+          background: rgba(0, 0, 0, 0.6);
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          z-index: 999;
+      }
+      .modal.hidden { display: none; }
+
+      .modal-box {
+          background: white;
+          width: 550px;
+          max-height: 80vh;
+          overflow-y: auto;
+          padding: 25px;
+          border-radius: 12px;
+          box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+      }
+
+      .modal-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 15px;
+      }
+
+      .close-btn {
+          font-size: 22px;
+          cursor: pointer;
+          font-weight: bold;
+      }
+
+      .modal-box input,
+      .modal-box textarea {
+          width: 100%;
+          padding: 14px 16px;
+          margin-bottom: 12px;
+          border-radius: 10px;
+          border: 2px solid #c8d4ff;
+          font-size: 1rem;
+          background: #f8faff;
+      }
+      .modal-box textarea { min-height: 120px; }
+
+      .save-record-btn {
+          background: #007bff;
+          color: white;
+          padding: 10px 16px;
+          border: none;
+          border-radius: 8px;
+          cursor: pointer;
+          font-weight: bold;
+          width: 100%;
+      }
+  </style>
+
 </head>
 <body>
 
-  <div class="dashboard-layout">
-    <!-- Sidebar -->
+<div class="dashboard-layout">
     <aside class="sidebar">
-      <header class="sidebar-header">
-        <h1 class="logo">MedVault</h1>
-      </header>
+        <header class="sidebar-header"><h1 class="logo">MedVault</h1></header>
 
-      <nav class="sidebar-nav">
-        <ul>
-          <li><a href="doctor-dashboard.html"><i class="fas fa-th-large"></i> Dashboard</a></li>
-          <li><a href="my-profile.html"><i class="fas fa-user-md"></i> My Profile</a></li>
-          <li><a href="doctor-appointments.html" class="active"><i class="fas fa-calendar-check"></i> Appointments</a></li>
-          <li><a href="#"><i class="fas fa-users"></i> Patients</a></li>
-          <li><a href="#"><i class="fas fa-file-medical"></i> Medical Records</a></li>
-          <li><a href="#"><i class="fas fa-star"></i> Reviews & Ratings</a></li>
-          <li><a href="#"><i class="fas fa-first-aid"></i> Emergency Requests</a></li>
-          <li><a href="#"><i class="fas fa-check-circle"></i> Document Verification</a></li>
-        </ul>
-      </nav>
-
-      <footer class="sidebar-footer">
-        <a href="#" class="logout-link"><i class="fas fa-sign-out-alt"></i> Logout</a>
-      </footer>
+        <nav class="sidebar-nav">
+            <ul>
+                <li><a href="doctor-dashboard.html"><i class="fas fa-th-large"></i> Dashboard</a></li>
+                <li><a href="my-profile.html"><i class="fas fa-user-md"></i> My Profile</a></li>
+                <li><a href="doctor-appointments.html" class="active"><i class="fas fa-calendar-check"></i> Appointments</a></li>
+                <li><a href="#"><i class="fas fa-users"></i> Patients</a></li>
+                <li><a href="#"><i class="fas fa-file-medical"></i> Medical Records</a></li>
+                <li><a href="doctor-reviews.html"><i class="fas fa-star"></i> Reviews & Ratings</a></li>
+                <li><a href="doctor-emergency.html"><i class="fas fa-first-aid"></i> Emergency Requests</a></li>
+            </ul>
+        </nav>
     </aside>
 
-    <!-- Main Content -->
     <main class="main-content">
-      <header class="main-header">
-        <div class="menu-toggle-btn"><i class="fas fa-bars"></i></div>
-        <h2>My Appointments</h2>
-        <div class="user-profile">
-          <span id="welcome-message">Welcome...</span>
-          <div id="profile-avatar" class="profile-avatar">D</div>
-        </div>
-      </header>
+        <header class="main-header">
+            <h2>My Appointments</h2>
+        </header>
 
-      <section class="page-hero">
-        <div class="hero-text">
-          <h2>Manage Your Appointments</h2>
-          <p>Accept, reject, or review your upcoming patient appointments.</p>
-        </div>
-      </section>
-
-      <!-- Appointments Table -->
-      <section class="page-content">
         <section class="card">
-          <h3>Appointment List</h3>
-          <div class="table-responsive">
-            <table id="appointments-table">
-              <thead>
-                <tr>
-                  <th>Patient</th>
-                  <th>Date</th>
-                  <th>Time</th>
-                  <th>Reason</th>
-                  <th>Status / Action</th>
-                </tr>
-              </thead>
-              <tbody id="appointments-tbody">
-                <tr><td colspan="5">Loading appointments...</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-      </section>
-    </main>
-  </div>
+            <h3>Appointment List</h3>
 
-  <!-- JS Files -->
-  <script>const expectedRole = 'ROLE_DOCTOR';</script>
-  <script src="dashboard.js"></script>
-  <script src="doctor-appointments.js"></script>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Patient</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Reason</th>
+                            <th>Status / Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="appointments-tbody">
+                        <tr><td colspan="5">Loading...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+
+<!-- Modal for Health Record -->
+<div class="modal hidden" id="healthRecordModal">
+      <div class="modal-box">
+          <div class="modal-header">
+              <h3>Create Health Record</h3>
+              <span class="close-btn" id="closeModal">&times;</span>
+          </div>
+
+          <input type="text" id="recordDiagnosis" placeholder="Diagnosis">
+          <textarea id="recordNotes" placeholder="Notes / Comments"></textarea>
+
+          <button class="save-record-btn" id="saveRecordBtn">Save Record</button>
+      </div>
+</div>
+
+<script>const expectedRole = 'ROLE_DOCTOR';</script>
+<script src="dashboard.js"></script>
+<script src="doctor-appointments.js"></script>
 
 </body>
 </html>

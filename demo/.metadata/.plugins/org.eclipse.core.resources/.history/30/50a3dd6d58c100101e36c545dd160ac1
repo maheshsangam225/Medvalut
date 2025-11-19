@@ -1,0 +1,108 @@
+package com.example.demo.Service;
+
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.util.List;
+import java.util.UUID;
+
+import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
+
+import com.example.demo.DTO.PrescriptionRequestDTO;
+import com.example.demo.Entity.Appointment;
+import com.example.demo.Entity.Doctor;
+import com.example.demo.Entity.Patient;
+import com.example.demo.Entity.Prescription;
+import com.example.demo.Repository.AppointmentRepository;
+import com.example.demo.Repository.DoctorRepository;
+import com.example.demo.Repository.PatientRepository;
+import com.example.demo.Repository.PrescriptionRepository;
+
+import lombok.RequiredArgsConstructor;
+
+@Service
+@RequiredArgsConstructor
+public class PrescriptionService {
+
+    private final PrescriptionRepository prescriptionRepository;
+    private final AppointmentRepository appointmentRepository;
+    private final DoctorRepository doctorRepository;
+    private final PatientRepository patientRepository;
+
+    // ==========================================
+    // 1️⃣ Create Prescription (Doctor only)
+    // ==========================================
+    public Prescription createPrescription(Long appointmentId, PrescriptionRequestDTO dto, Long doctorId) {
+
+        Appointment appointment = appointmentRepository.findById(appointmentId)
+                .orElseThrow(() -> new RuntimeException("Appointment not found"));
+
+        if (!appointment.getDoctor().getId().equals(doctorId)) {
+            throw new RuntimeException("This doctor is not assigned to this appointment");
+        }
+
+        Doctor doctor = appointment.getDoctor();
+        Patient patient = appointment.getPatient();
+
+        Prescription prescription = new Prescription();
+        prescription.setAppointment(appointment);
+        prescription.setDoctor(doctor);
+        prescription.setPatient(patient);
+        prescription.setDiagnosis(dto.getDiagnosis());
+        prescription.setMedicines(dto.getMedicines());
+        prescription.setNotes(dto.getNotes());
+        prescription.setCreatedAt(java.time.LocalDateTime.now());
+
+        return prescriptionRepository.save(prescription);
+    }
+
+    // ==========================================
+    // 2️⃣ Upload PDF / Image for prescription
+    // ==========================================
+    public String uploadDocument(Long prescriptionId, MultipartFile file) {
+        Prescription prescription = prescriptionRepository.findById(prescriptionId)
+                .orElseThrow(() -> new RuntimeException("Prescription not found"));
+
+        try {
+            String folder = "uploads/prescriptions/";
+
+            Files.createDirectories(Paths.get(folder));
+
+            String extension = getFileExtension(file.getOriginalFilename());
+            String fileName = UUID.randomUUID() + "." + extension;
+
+            String filePath = folder + fileName;
+
+            file.transferTo(new File(filePath));
+
+            prescription.setDocumentPath(filePath);
+            prescriptionRepository.save(prescription);
+
+            return filePath;
+
+        } catch (IOException e) {
+            throw new RuntimeException("Failed to upload file");
+        }
+    }
+
+    private String getFileExtension(String fileName) {
+        if (fileName == null) return "pdf";
+        return fileName.substring(fileName.lastIndexOf('.') + 1);
+    }
+
+    // ==========================================
+    // 3️⃣ Patient: View all my prescriptions
+    // ==========================================
+    public List<Prescription> getPrescriptionsForPatient(Long patientId) {
+        return prescriptionRepository.findByPatientId(patientId);
+    }
+
+    // ==========================================
+    // 4️⃣ Doctor: View prescriptions I issued
+    // ==========================================
+    public List<Prescription> getPrescriptionsForDoctor(Long doctorId) {
+        return prescriptionRepository.findByDoctorId(doctorId);
+    }
+}

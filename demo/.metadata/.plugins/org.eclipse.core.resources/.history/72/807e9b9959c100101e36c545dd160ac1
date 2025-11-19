@@ -1,0 +1,96 @@
+package com.example.demo.Controller;
+
+import java.util.List;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
+
+import com.example.demo.DTO.PrescriptionRequestDTO;
+import com.example.demo.Entity.Prescription;
+import com.example.demo.Service.JwtService;
+import com.example.demo.Service.PrescriptionService;
+
+import jakarta.servlet.http.HttpServletRequest;
+import lombok.RequiredArgsConstructor;
+
+@RestController
+@RequestMapping("/api/prescriptions")
+@RequiredArgsConstructor
+public class PrescriptionController {
+
+    private final PrescriptionService prescriptionService;
+    private final JwtService jwtService;
+
+    // -----------------------------------------
+    //  1️⃣ DOCTOR CREATES PRESCRIPTION
+    // -----------------------------------------
+    @PostMapping("/create/{appointmentId}")
+    public ResponseEntity<?> createPrescription(
+            @PathVariable Long appointmentId,
+            @RequestBody PrescriptionRequestDTO dto,
+            HttpServletRequest request) {
+
+        String token = jwtService.extractToken(request);
+        Long userId = jwtService.extractUserId(token);
+        String role = jwtService.extractUserRole(token);
+
+        if (!"ROLE_DOCTOR".equals(role)) {
+            return ResponseEntity.status(403).body("Only doctors can create prescriptions");
+        }
+
+        Prescription p = prescriptionService.createPrescription(appointmentId, dto, userId);
+        return ResponseEntity.ok(p);
+    }
+
+    // -----------------------------------------
+    //  2️⃣ upload prescription PDF / image
+    // -----------------------------------------
+    @PostMapping("/upload/{prescriptionId}")
+    public ResponseEntity<?> uploadDocument(
+            @PathVariable Long prescriptionId,
+            @RequestParam("file") MultipartFile file) {
+
+        if (file.isEmpty()) {
+            return ResponseEntity.badRequest().body("File cannot be empty");
+        }
+
+        return ResponseEntity.ok(prescriptionService.uploadDocument(prescriptionId, file));
+    }
+
+    // -----------------------------------------
+    //  3️⃣ PATIENT: view my prescriptions
+    // -----------------------------------------
+    @GetMapping("/patient")
+    public ResponseEntity<?> getPatientPrescriptions(HttpServletRequest request) {
+
+        String token = jwtService.extractToken(request);
+        Long userId = jwtService.extractUserId(token);
+        String role = jwtService.extractUserRole(token);
+
+        if (!"ROLE_PATIENT".equals(role)) {
+            return ResponseEntity.status(403).body("Only patients can view patient prescriptions");
+        }
+
+        List<Prescription> prescriptions = prescriptionService.getPrescriptionsForPatient(userId);
+        return ResponseEntity.ok(prescriptions);
+    }
+
+    // -----------------------------------------
+    //  4️⃣ DOCTOR: view prescriptions I issued
+    // -----------------------------------------
+    @GetMapping("/doctor")
+    public ResponseEntity<?> getDoctorPrescriptions(HttpServletRequest request) {
+
+        String token = jwtService.extractToken(request);
+        Long userId = jwtService.extractUserId(token);
+        String role = jwtService.extractUserRole(token);
+
+        if (!"ROLE_DOCTOR".equals(role)) {
+            return ResponseEntity.status(403).body("Only doctors can view doctor prescriptions");
+        }
+
+        List<Prescription> prescriptions = prescriptionService.getPrescriptionsForDoctor(userId);
+        return ResponseEntity.ok(prescriptions);
+    }
+}

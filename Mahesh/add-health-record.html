@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add Health Record - MedVault</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet" />
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #4A6CF7;
+      margin-top: 20px;
+      margin-bottom: 10px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .color-card {
+      background: #f5f8ff;
+      padding: 15px;
+      border-radius: 10px;
+      border-left: 5px solid #4A6CF7;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <header class="sidebar-header">
+      <h1 class="logo">MedVault</h1>
+    </header>
+
+    <nav class="sidebar-nav">
+      <ul>
+        <li><a href="patient-dashboard.html"><i class="fas fa-th-large"></i> Dashboard</a></li>
+        <li><a href="my-profile.html"><i class="fas fa-user"></i> My Profile</a></li>
+        <li><a href="patient-appointments.html"><i class="fas fa-calendar-check"></i> Appointments</a></li>
+        <li><a href="#"><i class="fas fa-prescription-bottle-alt"></i> Prescriptions</a></li>
+        <li><a href="patient-health-records.html" class="active"><i class="fas fa-file-medical"></i> Health Record</a></li>
+        <li><a href="patient-reviews.html"><i class="fas fa-star"></i> Reviews</a></li>
+        <li><a href="#"><i class="fas fa-file-invoice"></i> Document Permission</a></li>
+        <li><a href="#"><i class="fas fa-exclamation-triangle"></i> Emergency Req</a></li>
+      </ul>
+    </nav>
+
+    <footer class="sidebar-footer">
+      <a href="#" class="logout-link"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </footer>
+  </aside>
+
+  <main class="main-content">
+    <header class="main-header">
+      <div class="menu-toggle-btn"><i class="fas fa-bars"></i></div>
+      <h2>Add Health Record</h2>
+    </header>
+
+    <section class="page-content">
+
+      <!-- BASIC INFO -->
+      <div class="color-card">
+        <div class="section-title">🧍 Basic Information</div>
+
+        <div class="form-grid">
+          <input type="text" id="fullName" placeholder="Full Name" />
+          <input type="number" id="age" placeholder="Age" />
+          <select id="maritalStatus">
+            <option value="">Marital Status</option>
+            <option value="Single">Single</option>
+            <option value="Married">Married</option>
+            <option value="Divorced">Divorced</option>
+            <option value="Widowed">Widowed</option>
+            <option value="Separated">Separated</option>
+          </select>
+          <select id="bloodGroup">
+            <option value="">Blood Group</option>
+            <option>A+</option><option>A-</option>
+            <option>B+</option><option>B-</option>
+            <option>O+</option><option>O-</option>
+            <option>AB+</option><option>AB-</option>
+          </select>
+          <select id="gender">
+            <option value="">Gender</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- IDENTIFICATION -->
+      <div class="color-card">
+        <div class="section-title">🪪 Identification Details</div>
+
+        <div class="form-grid">
+          <input type="text" id="pId" placeholder="Patient ID" />
+          <input type="text" id="adharNumber" placeholder="Aadhar Number" />
+          <input type="text" id="insuranceNumber" placeholder="Insurance Number" />
+        </div>
+      </div>
+
+      <!-- CURRENT HEALTH -->
+      <div class="color-card">
+        <div class="section-title">❤️ Current Health Status</div>
+
+        <div class="form-grid">
+          <input type="number" id="height" placeholder="Height (cm)" oninput="calcBMI()" />
+          <input type="number" id="weight" placeholder="Weight (kg)" oninput="calcBMI()" />
+          <input type="number" id="bmi" placeholder="BMI" readonly style="background:#eee;" />
+          <input type="text" id="bloodPressure" placeholder="Blood Pressure (e.g., 120/80)" />
+        </div>
+      </div>
+
+      <!-- LIFESTYLE -->
+      <div class="color-card">
+        <div class="section-title">🌿 Lifestyle</div>
+
+        <div class="form-grid">
+          <select id="smokingStatus">
+            <option value="">Smoking Habit</option>
+            <option value="Non-smoker">Non-smoker</option>
+            <option value="Occasional">Occasional</option>
+            <option value="Regular">Regular</option>
+          </select>
+
+          <select id="alcoholStatus">
+            <option value="">Alcohol Usage</option>
+            <option value="Non-drinker">Non-drinker</option>
+            <option value="Occasional">Occasional</option>
+            <option value="Regular">Regular</option>
+          </select>
+
+          <select id="foodType">
+            <option value="">Diet Type</option>
+            <option value="Vegetarian">Vegetarian</option>
+            <option value="Non-Vegetarian">Non-Vegetarian</option>
+            <option value="Vegan">Vegan</option>
+          </select>
+
+          <input type="text" id="sleepHours" placeholder="Sleep Hours per Day" />
+          <input type="text" id="stressLevel" placeholder="Stress Level (Low/Medium/High)" />
+        </div>
+      </div>
+
+      <!-- MEDICAL HISTORY -->
+      <div class="color-card">
+        <div class="section-title">📄 Medical History</div>
+
+        <textarea id="medicalHistory" rows="4" placeholder="Describe medical history..."></textarea>
+
+        <label>Upload Document:</label>
+        <input type="file" id="medicalFile" />
+      </div>
+
+      <button class="btn btn-primary" id="saveRecordBtn">
+        <i class="fas fa-save"></i> Save Health Record
+      </button>
+
+    </section>
+  </main>
+</div>
+
+<script>
+function calcBMI() {
+  const height = document.getElementById("height").value;
+  const weight = document.getElementById("weight").value;
+  if (height > 0 && weight > 0) {
+    const bmi = (weight / ((height/100)**2)).toFixed(2);
+    document.getElementById("bmi").value = bmi;
+  }
+}
+</script>
+
+<script src="dashboard.js"></script>
+<script src="add-health-record.js"></script>
+
+</body>
+</html>

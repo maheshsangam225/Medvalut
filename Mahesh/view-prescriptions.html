@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Prescriptions - MedVault</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .card {
+            padding: 20px;
+            border-radius: 12px;
+            background: #fff;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .prescription-box {
+            border: 2px solid #d1ddff;
+            background: #f8faff;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+        }
+
+        .medicine-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .medicine-table th, .medicine-table td {
+            border: 1px solid #cfd8ff;
+            padding: 10px;
+            text-align: left;
+        }
+
+        .btn-download {
+            background: #007bff;
+            color: #fff;
+            padding: 8px 14px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <header class="sidebar-header"><h1 class="logo">MedVault</h1></header>
+        <nav class="sidebar-nav">
+            <ul>
+                <li><a href="doctor-dashboard.html"><i class="fas fa-th-large"></i> Dashboard</a></li>
+                <li><a href="my-profile.html"><i class="fas fa-user-md"></i> My Profile</a></li>
+                <li><a href="doctor-appointments.html"><i class="fas fa-calendar-check"></i> Appointments</a></li>
+                <li><a href="#"><i class="fas fa-users"></i> Patients</a></li>
+                <li><a href="#"><i class="fas fa-file-medical"></i> Medical Records</a></li>
+                <li><a href="doctor-reviews.html"><i class="fas fa-star"></i> Reviews & Ratings</a></li>
+                <li><a href="doctor-emergency.html"><i class="fas fa-first-aid"></i> Emergency Requests</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Main -->
+    <main class="main-content">
+
+        <header class="main-header">
+            <h2>View Prescriptions</h2>
+        </header>
+
+        <section class="card">
+            <div id="prescription-container">Loading...</div>
+        </section>
+
+    </main>
+</div>
+
+<script src="dashboard.js"></script>
+<script src="view-prescriptions.js"></script>
+
+</body>
+</html>

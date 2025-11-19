@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doctor Reviews - MedVault</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <header class="sidebar-header">
+        <h1 class="logo">MedVault</h1>
+      </header>
+      <nav class="sidebar-nav">
+        <ul>
+          <li><a href="doctor-dashboard.html"><i class="fas fa-th-large"></i> Dashboard</a></li>
+          <li><a href="my-profile.html"><i class="fas fa-user-md"></i> My Profile</a></li>
+          <li><a href="doctor-appointments.html"><i class="fas fa-calendar-check"></i> Appointments</a></li>
+          <li><a href="doctor-reviews.html" class="active"><i class="fas fa-star"></i> Reviews</a></li>
+        </ul>
+      </nav>
+      <footer class="sidebar-footer">
+        <a href="#" class="logout-link"><i class="fas fa-sign-out-alt"></i> Logout</a>
+      </footer>
+    </aside>
+
+    <main class="main-content">
+      <header class="main-header">
+        <h2>My Reviews</h2>
+      </header>
+
+      <section class="card">
+        <h3>Overall Rating: <span id="average-rating">Loading...</span> ⭐</h3>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Patient</th>
+                <th>Rating</th>
+                <th>Comment</th>
+              </tr>
+            </thead>
+            <tbody id="reviews-body">
+              <tr><td colspan="3">Loading reviews...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="dashboard.js"></script>
+  <script src="doctor-reviews.js" defer></script>
+</body>
+</html>

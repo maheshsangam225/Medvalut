@@ -26,7 +26,7 @@ public class Appointment {
 		super();
 	}
 
-	public Appointment(Long id, User patient, User doctor, LocalDate appointmentDate,  LocalTime time, String reason,
+	public Appointment(Long id, Patient patient, Doctor doctor, LocalDate appointmentDate,  LocalTime time, String reason,
 			Status status) {
 		super();
 		this.id = id;
@@ -45,11 +45,11 @@ public class Appointment {
 
     @ManyToOne
     @JoinColumn(name = "patient_id", nullable = false)
-    private User patient;
+    private Patient patient;
 
     @ManyToOne
     @JoinColumn(name = "doctor_id", nullable = false)
-    private User doctor;
+    private Doctor doctor;
 
     @Column(name = "appointment_date", nullable = false)
     private LocalDate appointmentDate;
@@ -70,19 +70,19 @@ public class Appointment {
 		this.id = id;
 	}
 
-	public User getPatient() {
+	public Patient getPatient() {
 		return patient;
 	}
 
-	public void setPatient(User patient) {
+	public void setPatient(Patient patient) {
 		this.patient = patient;
 	}
 
-	public User getDoctor() {
+	public Doctor getDoctor() {
 		return doctor;
 	}
 
-	public void setDoctor(User doctor) {
+	public void setDoctor(Doctor doctor) {
 		this.doctor = doctor;
 	}
 

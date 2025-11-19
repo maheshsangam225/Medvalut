@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Medical Record - MedVault</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+
+    <style>
+        body {
+            font-family: 'Lato', sans-serif;
+            background: #f0f4ff;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        .form-section {
+            margin-bottom: 25px;
+            padding: 20px;
+            border-radius: 12px;
+            background: #f8faff;
+            border: 2px solid #d6e0ff;
+        }
+
+        .form-section h3 {
+            margin-bottom: 15px;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            font-size: 14px;
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 10px;
+            border: 2px solid #cfe0ff;
+            font-size: 15px;
+            background: #f8faff;
+        }
+
+        textarea { min-height: 120px; }
+
+        #saveRecordBtn {
+            width: 100%;
+            padding: 14px;
+            background: #0066ff;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        #saveRecordBtn:hover {
+            background: #0051cc;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Create Medical Record</h2>
+
+    <!-- Personal Info -->
+    <div class="form-section">
+        <h3>Personal Information</h3>
+
+        <div class="input-group">
+            <label>Full Name</label>
+            <input type="text" id="fullName">
+        </div>
+
+        <div class="input-group">
+            <label>Gender</label>
+            <select id="gender">
+                <option value="">Select...</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label>Marital Status</label>
+            <select id="maritalStatus">
+                <option value="">Select...</option>
+                <option>Single</option>
+                <option>Married</option>
+                <option>Divorced</option>
+                <option>Widowed</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label>Blood Group</label>
+            <select id="bloodGroup">
+                <option value="">Select...</option>
+                <option>A+</option><option>A-</option>
+                <option>B+</option><option>B-</option>
+                <option>O+</option><option>O-</option>
+                <option>AB+</option><option>AB-</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label>Age</label>
+            <input type="number" id="age">
+        </div>
+
+        <div class="input-group">
+            <label>Address</label>
+            <input type="text" id="address">
+        </div>
+    </div>
+
+    <!-- IDs -->
+    <div class="form-section">
+        <h3>Identification</h3>
+
+        <div class="input-group">
+            <label>Aadhar Number</label>
+            <input type="text" id="aadhar">
+        </div>
+
+        <!-- <div class="input-group">
+            <label>PID</label>
+            <input type="text" id="pid">
+        </div> -->
+
+        <div class="input-group">
+            <label>Insurance Number</label>
+            <input type="text" id="insuranceNumber">
+        </div>
+    </div>
+
+    <!-- Health -->
+    <div class="form-section">
+        <h3>Current Health</h3>
+
+        <div class="input-group">
+            <label>Height (cm)</label>
+            <input type="number" id="height">
+        </div>
+
+        <div class="input-group">
+            <label>Weight (kg)</label>
+            <input type="number" id="weight">
+        </div>
+
+        <div class="input-group">
+            <label>Blood Pressure</label>
+            <input type="text" id="bloodPressure">
+        </div>
+    </div>
+
+    <!-- Lifestyle -->
+    <div class="form-section">
+        <h3>Lifestyle Information</h3>
+
+        <div class="input-group">
+            <label>Smoking Status</label>
+            <select id="smoking">
+                <option value="">Select...</option>
+                <option>Non-smoker</option>
+                <option>Occasional Smoker</option>
+                <option>Regular Smoker</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label>Alcohol Consumption</label>
+            <select id="alcohol">
+                <option value="">Select...</option>
+                <option>Non-drinker</option>
+                <option>Occasional Drinker</option>
+                <option>Regular Drinker</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label>Food Type</label>
+            <select id="foodType">
+                <option value="">Select...</option>
+                <option>Vegetarian</option>
+                <option>Non-Vegetarian</option>
+                <option>Vegan</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label>Sleep Hours</label>
+            <input type="text" id="sleepHours">
+        </div>
+
+        <div class="input-group">
+            <label>Stress Level</label>
+            <select id="stressLevel">
+                <option value="">Select...</option>
+                <option>Low</option>
+                <option>Moderate</option>
+                <option>High</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Medical History -->
+    <div class="form-section">
+        <h3>Medical History</h3>
+        <textarea id="medicalHistory" placeholder="Describe patient history..."></textarea>
+    </div>
+
+    <!-- Upload -->
+    <div class="form-section">
+        <h3>Upload Documents</h3>
+        <input type="file" id="medicalFiles" multiple>
+        <small>You may upload multiple lab reports, scans, images, PDFs.</small>
+    </div>
+
+    <button id="saveRecordBtn">Save Medical Record</button>
+</div>
+
+<script src="medical-record.js"></script>
+
+</body>
+</html>

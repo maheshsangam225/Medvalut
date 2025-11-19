@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Create Prescription - MedVault</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet" />
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    .prescription-container {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: var(--card-shadow);
+      max-width: 900px;
+      margin: auto;
+    }
+
+    h2.section-title {
+      margin-bottom: 20px;
+      font-size: 1.8rem;
+      color: var(--primary-color);
+      text-align: center;
+    }
+
+    .medicine-card {
+      background: #eef3ff;
+      padding: 15px;
+      border-radius: 10px;
+      border-left: 5px solid #4A6CF7;
+      margin-bottom: 12px;
+    }
+
+    .medicine-card h4 {
+      margin-bottom: 8px;
+      color: #4A6CF7;
+    }
+
+    .remove-btn {
+      background: #dc3545;
+      color: white;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      border: none;
+      margin-top: 5px;
+    }
+
+    .remove-btn:hover {
+      opacity: 0.85;
+    }
+
+    .add-btn {
+      background: #4A6CF7;
+      color: white;
+      padding: 8px 15px;
+      border-radius: 6px;
+      cursor: pointer;
+      border: none;
+      margin-top: 10px;
+    }
+
+    .add-btn:hover {
+      opacity: 0.85;
+    }
+
+    .submit-btn {
+      background: #28a745;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-top: 20px;
+      border: none;
+      width: 100%;
+      font-weight: bold;
+    }
+
+    .submit-btn:hover {
+      opacity: 0.9;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="dashboard-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <header class="sidebar-header">
+        <h1 class="logo">MedVault</h1>
+      </header>
+
+      <nav class="sidebar-nav">
+        <ul>
+          <li><a href="doctor-dashboard.html"><i class="fas fa-th-large"></i> Dashboard</a></li>
+          <li><a href="my-profile.html"><i class="fas fa-user-md"></i> My Profile</a></li>
+          <li><a href="doctor-appointments.html" class="active"><i class="fas fa-calendar-check"></i> Appointments</a></li>
+          <li><a href="#"><i class="fas fa-file-medical"></i> Medical Records</a></li>
+          <li><a href="doctor-reviews.html"><i class="fas fa-star"></i> Reviews</a></li>
+          <li><a href="doctor-emergency.html"><i class="fas fa-first-aid"></i> Emergency</a></li>
+        </ul>
+      </nav>
+
+      <footer class="sidebar-footer">
+        <a href="#" class="logout-link"><i class="fas fa-sign-out-alt"></i> Logout</a>
+      </footer>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main-content">
+
+      <header class="main-header">
+        <div class="menu-toggle-btn"><i class="fas fa-bars"></i></div>
+        <h2>Create Prescription</h2>
+      </header>
+
+      <div class="prescription-container">
+
+        <h2 class="section-title">Prescription Form</h2>
+
+        <!-- Diagnosis -->
+        <div class="form-field">
+          <label>Diagnosis</label>
+          <textarea id="diagnosis" placeholder="Enter diagnosis..."></textarea>
+        </div>
+
+        <!-- Notes -->
+        <div class="form-field">
+          <label>Additional Notes</label>
+          <textarea id="notes" placeholder="Enter any notes..."></textarea>
+        </div>
+
+        <hr><br>
+
+        <!-- Medicines Section -->
+        <h3 style="color:#4A6CF7;">Medicines</h3>
+
+        <div id="medicines-list"></div>
+
+        <button class="add-btn" id="add-medicine">+ Add Medicine</button>
+
+        <button class="submit-btn" id="submit-btn">Submit Prescription</button>
+
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    const API_BASE_URL = "http://localhost:8080/api";
+    const TOKEN = localStorage.getItem("token");
+
+    // Extract APPOINTMENT ID from URL: create-prescription.html?appointment=5
+    const urlParams = new URLSearchParams(window.location.search);
+    const appointmentId = urlParams.get("appointmentId");
+
+    if (!appointmentId) {
+      alert("No appointment ID provided!");
+    }
+
+    // ===============================
+    //   Add Medicines Dynamically
+    // ===============================
+    const medicinesList = document.getElementById("medicines-list");
+    const addMedicineBtn = document.getElementById("add-medicine");
+
+    function createMedicineCard() {
+      const card = document.createElement("div");
+      card.classList.add("medicine-card");
+
+      card.innerHTML = `
+        <h4>Medicine</h4>
+
+        <div class="form-field">
+          <label>Name</label>
+          <input type="text" class="med-name" placeholder="Medicine name" required>
+        </div>
+
+        <div class="form-field">
+          <label>Dosage</label>
+          <input type="text" class="med-dosage" placeholder="e.g., 500mg">
+        </div>
+
+        <div class="form-field">
+          <label>Frequency</label>
+          <input type="text" class="med-frequency" placeholder="e.g., Twice a day">
+        </div>
+
+        <div class="form-field">
+          <label>Duration (Days)</label>
+          <input type="number" class="med-duration" min="1" placeholder="e.g., 5">
+        </div>
+
+        <button class="remove-btn">Remove</button>
+      `;
+
+      // Remove button action
+      card.querySelector(".remove-btn").addEventListener("click", () => card.remove());
+
+      medicinesList.appendChild(card);
+    }
+
+    addMedicineBtn.addEventListener("click", createMedicineCard);
+
+    // Add one medicine by default
+    createMedicineCard();
+
+    // ===============================
+    //   Submit Prescription
+    // ===============================
+    document.getElementById("submit-btn").addEventListener("click", async () => {
+
+      const diagnosis = document.getElementById("diagnosis").value.trim();
+      const notes = document.getElementById("notes").value.trim();
+
+      const medicineCards = document.querySelectorAll(".medicine-card");
+      const medicines = [];
+
+      medicineCards.forEach(card => {
+        medicines.push({
+          name: card.querySelector(".med-name").value,
+          dosage: card.querySelector(".med-dosage").value,
+          frequency: card.querySelector(".med-frequency").value,
+          durationDays: parseInt(card.querySelector(".med-duration").value)
+        });
+      });
+
+      const payload = {
+        diagnosis,
+        notes,
+        medicines
+      };
+
+      try {
+        const res = await fetch(`${API_BASE_URL}/prescriptions/create/${appointmentId}`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${TOKEN}`
+          },
+          body: JSON.stringify(payload)
+        });
+
+        if (!res.ok) {
+
+          const err = await res.text();
+          console.log(err);
+          alert("Error: " + err);
+          return;
+        }
+
+        alert("Prescription created successfully!");
+        window.location.href = "doctor-appointments.html";
+
+      } catch (error) {
+         console.log(error.message);
+       // alert("Failed: " + error.message);
+       
+      }
+    });
+
+  </script>
+
+</body>
+</html>

@@ -18,16 +18,10 @@
       </header>
 
       <nav class="sidebar-nav">
-        <ul id="sidebar-menu">
-          <!-- Links will be dynamically set based on role -->
+        <ul>
           <li><a id="dashboard-link" href="#"><i class="fas fa-th-large"></i> Dashboard</a></li>
           <li><a href="#" class="active"><i class="fas fa-user"></i> My Profile</a></li>
           <li><a id="appointments-link" href="#"><i class="fas fa-calendar-check"></i> Appointments</a></li>
-          <li><a id="patients-link" href="#"><i class="fas fa-users"></i> Patients</a></li>
-          <li><a id="records-link" href="#"><i class="fas fa-file-medical"></i> Medical Records</a></li>
-          <li><a id="reviews-link" href="#"><i class="fas fa-star"></i> Reviews & Ratings</a></li>
-          <li><a id="emergency-link" href="#"><i class="fas fa-first-aid"></i> Emergency Requests</a></li>
-          <li><a id="verification-link" href="#"><i class="fas fa-check-circle"></i> Document Verification</a></li>
         </ul>
       </nav>
 
@@ -46,50 +40,24 @@
         </div>
       </header>
 
-      <section class="card" id="profile-section">
+      <section class="card">
         <h3>Personal Details</h3>
-        <div id="profile-info">Loading...</div>
+
+        <form id="profile-form">
+          <div id="profile-fields">Loading profile...</div>
+
+          <div class="form-actions" style="margin-top:20px;">
+            <button type="button" id="edit-btn" class="btn btn-secondary">Edit</button>
+            <button type="submit" id="save-btn" class="btn btn-primary" style="display:none;">Save Changes</button>
+          </div>
+
+          <p id="profile-message" style="margin-top:15px; display:none;"></p>
+        </form>
       </section>
     </main>
   </div>
 
   <script src="dashboard.js"></script>
-  <script src="my-profile.js"></script>
-
-  <script>
-    // ✅ Automatically set correct links based on role
-    document.addEventListener("DOMContentLoaded", () => {
-      const USER_DATA = JSON.parse(localStorage.getItem("user"));
-      const role = USER_DATA?.role;
-
-      const dashboardLink = document.getElementById("dashboard-link");
-      const appointmentsLink = document.getElementById("appointments-link");
-      const patientsLink = document.getElementById("patients-link");
-      const recordsLink = document.getElementById("records-link");
-      const reviewsLink = document.getElementById("reviews-link");
-      const emergencyLink = document.getElementById("emergency-link");
-      const verificationLink = document.getElementById("verification-link");
-
-      if (role === "ROLE_DOCTOR") {
-        dashboardLink.href = "doctor-dashboard.html";
-        appointmentsLink.href = "doctor-appointments.html";
-        patientsLink.style.display = "block";
-        recordsLink.style.display = "block";
-        reviewsLink.style.display = "block";
-        emergencyLink.style.display = "block";
-        verificationLink.style.display = "block";
-      } 
-      else if (role === "ROLE_PATIENT") {
-        dashboardLink.href = "patient-dashboard.html";
-        appointmentsLink.href = "patient-appointments.html";
-        patientsLink.style.display = "none";
-        recordsLink.style.display = "block";
-        reviewsLink.style.display = "none";
-        emergencyLink.style.display = "block";
-        verificationLink.style.display = "none";
-      }
-    });
-  </script>
-
+  <script src="my-profile.js" defer></script>
 </body>
 </html>

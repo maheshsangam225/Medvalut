@@ -21,11 +21,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 firstName: document.getElementById('first-name').value,
                 lastName: document.getElementById('last-name').value,
                 gender: document.getElementById('gender').value,
-                dob: document.getElementById('dob').value,
+                dateOfBirth: document.getElementById('dob').value,
                 address: document.getElementById('address').value,
                 email: document.getElementById('email').value,
                 password: document.getElementById('password').value,
-                phone: document.getElementById('phone').value,
+                phoneNumber: document.getElementById('phone').value,
                 emergencyContact: document.getElementById('emergency-contact').value
             };
 
@@ -64,7 +64,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 firstName: document.getElementById('first-name').value,
                 lastName: document.getElementById('last-name').value,
                 gender: document.getElementById('gender').value,
-                dob: document.getElementById('dob').value,
+                dateOfBirth: document.getElementById('dob').value,
                 email: document.getElementById('email').value,
                 password: document.getElementById('password').value,
                 specialisation: document.getElementById('specialisation').value,

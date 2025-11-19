@@ -1,0 +1,27 @@
+@Entity
+public class Prescription {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String diagnosis;
+
+    private String notes;
+
+    private LocalDate dateIssued;
+
+    @ManyToOne
+    private Doctor doctor;
+
+    @ManyToOne
+    private Patient patient;
+
+    @OneToOne
+    private Appointments appointment;
+
+    private String documentUrl;  // stored file URL (PDF or image)
+
+    @OneToMany(mappedBy = "prescription", cascade = CascadeType.ALL)
+    private List<Medicine> medicines = new ArrayList<>();
+}

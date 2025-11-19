@@ -1,0 +1,12 @@
+package com.example.demo.DTO;
+
+import java.util.List;
+
+import lombok.Data;
+
+@Data
+public class PrescriptionRequestDTO {
+    private String diagnosis;
+    private String notes;
+    private List<MedicineDTO> medicines;
+}

@@ -1,0 +1,24 @@
+package com.example.demo.Entity;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.persistence.*;
+import lombok.Data;
+
+@Data
+@Entity
+public class Medicine {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String name;
+    private String dosage;
+    private String frequency;
+    private String duration;
+
+    @ManyToOne
+    @JoinColumn(name = "prescription_id")
+    @JsonIgnore
+    private Prescription prescription;
+}

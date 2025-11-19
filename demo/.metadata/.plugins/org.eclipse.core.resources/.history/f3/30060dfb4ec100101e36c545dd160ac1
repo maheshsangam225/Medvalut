@@ -1,0 +1,43 @@
+@Entity
+public class MedicalRecord {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @ManyToOne
+    @JoinColumn(name = "patient_id", nullable = false)
+    private Patient patient;
+
+    private String fullName;
+    private String gender;
+    private String maritalStatus;
+    private String bloodGroup;
+    private Integer age;
+
+    // Identification
+    private String adharNumber;
+    private String pId;
+    private String insuranceNumber;
+
+    // Current Health
+    private Double height;
+    private Double weight;
+    private Double bmi;
+    private String bloodPressure;
+
+    // Lifestyle
+    private String smokingStatus;
+    private String alcoholStatus;
+    private String foodType;
+    private String sleepHours;
+    private String stressLevel;
+
+    // Medical history description
+    private String medicalHistory;
+
+    // Uploaded file path
+    private String medicalFileUrl;
+
+    private LocalDate createdAt = LocalDate.now();
+}

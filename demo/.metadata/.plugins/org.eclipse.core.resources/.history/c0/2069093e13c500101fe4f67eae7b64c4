@@ -1,0 +1,44 @@
+package com.example.demo.Service;
+
+import org.springframework.stereotype.Service;
+
+import com.example.demo.Entity.MedicalRecord;
+import com.example.demo.Entity.Patient;
+import com.example.demo.Repository.MedicalRepo;
+import com.example.demo.Repository.PatientRepository;
+
+import lombok.RequiredArgsConstructor;
+
+@Service
+@RequiredArgsConstructor
+public class MedicalRecordService {
+
+	public MedicalRecordService(MedicalRepo medicalRepo, PatientRepository patientRepository) {
+		super();
+		this.medicalRepo = medicalRepo;
+		this.patientRepository = patientRepository;
+	}
+
+	private final MedicalRepo medicalRepo;
+    private final PatientRepository patientRepository;
+
+    public MedicalRecord createOrUpdate(Long patientId, MedicalRecord newRecord) {
+
+        Patient patient = patientRepository.findById(patientId)
+                .orElseThrow(() -> new RuntimeException("Patient not found"));
+
+        MedicalRecord existing = medicalRepo.findByPatient(patient).orElse(null);
+
+        if (existing != null) {
+            newRecord.setId(existing.getId());
+        }
+
+        newRecord.setPatient(patient);
+        return medicalRepo.save(newRecord);
+    }
+
+    public MedicalRecord getByPatient(Long patientId) {
+    	Patient patient  = patientRepository.findById(patientId).orElseThrow(()-> new RuntimeException("patient not found"));
+        return medicalRepo.findByPatient(patient).orElse(null);
+    }
+}

@@ -22,11 +22,13 @@ public  class PatientService {
 
 	private final PatientRepository patientRepository;
 	private final PasswordEncoder passwordEncoder;
+	private final EmailService emailService;
 	
-	public PatientService(PatientRepository patientRepository, PasswordEncoder passwordEncoder) {
+	public PatientService(PatientRepository patientRepository, PasswordEncoder passwordEncoder,EmailService emailService) {
 		super();
 		this.patientRepository = patientRepository;
 		this.passwordEncoder = passwordEncoder;
+		this.emailService = emailService;
 		
 	}
     
@@ -54,7 +56,20 @@ public  class PatientService {
 	        
 	        //Patient doctor = new Doctor(FirstName, LastName, Email, hpassword, gender, dateOfBirth, Specilisation, LicenseNo, HospitalName);
 	        	Patient patient = new Patient(FirstName, LastName, Email, hpassword, gender, dateOfBirth, address, phoneNumber, EmergencyContact);	
-	return patientRepository.save(patient);
+	 patientRepository.save(patient);
+	 String subject = "Welcome to MedVault!";
+	    String body = String.format("""
+	        Hello %s,
+	        
+	        Thank you for registering on MedVault. Your account has been created successfully.
+	        You can now log in using your email: %s
+	        
+	        Regards,  
+	        MedVault Team
+	        """, registerDTO.getFirstName(), registerDTO.getEmail());
+
+	    emailService.sendEmail(registerDTO.getEmail(), subject, body);
+	    return patient;
 
 	}
 

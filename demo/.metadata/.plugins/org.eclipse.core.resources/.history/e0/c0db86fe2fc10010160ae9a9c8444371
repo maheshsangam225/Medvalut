@@ -1,0 +1,20 @@
+@RestController
+@RequestMapping("/api/health-records")
+@RequiredArgsConstructor
+public class HealthRecordController {
+
+    private final HealthRecordService healthRecordService;
+
+    @PostMapping("/{patientId}")
+    public ResponseEntity<?> createOrUpdate(
+            @PathVariable Long patientId,
+            @RequestBody HealthRecord record
+    ) {
+        return ResponseEntity.ok(healthRecordService.createOrUpdate(patientId, record));
+    }
+
+    @GetMapping("/{patientId}")
+    public ResponseEntity<?> getRecord(@PathVariable Long patientId) {
+        return ResponseEntity.ok(healthRecordService.getByPatient(patientId));
+    }
+}

@@ -1,0 +1,35 @@
+package com.example.demo.DTO;
+
+import lombok.Data;
+
+@Data
+public class PrescriptionRequestDTO {
+    public PrescriptionRequestDTO() {
+	}
+	public PrescriptionRequestDTO(String diagnosis, String medicines, String notes) {
+		this.diagnosis = diagnosis;
+		this.medicines = medicines;
+		this.notes = notes;
+	}
+	private String diagnosis;
+    private String medicines;
+    private String notes;
+	public String getDiagnosis() {
+		return diagnosis;
+	}
+	public void setDiagnosis(String diagnosis) {
+		this.diagnosis = diagnosis;
+	}
+	public String getMedicines() {
+		return medicines;
+	}
+	public void setMedicines(String medicines) {
+		this.medicines = medicines;
+	}
+	public String getNotes() {
+		return notes;
+	}
+	public void setNotes(String notes) {
+		this.notes = notes;
+	}
+}

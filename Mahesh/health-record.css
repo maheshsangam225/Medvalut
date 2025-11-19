@@ -1,0 +1,85 @@
+/* Colorful Header */
+.colorful-header {
+  background: linear-gradient(to right, #4facfe, #00f2fe);
+  color: white;
+  padding: 20px;
+  border-radius: 0 0 10px 10px;
+}
+
+/* Form Container */
+.health-form-container {
+  padding: 20px;
+}
+
+/* Section Cards */
+.section-card {
+  background: white;
+  padding: 20px;
+  margin-bottom: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  border-left: 6px solid #4facfe;
+}
+
+.section-card h3 {
+  color: #007bff;
+  margin-bottom: 15px;
+}
+
+/* Grids */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+/* Inputs */
+.section-card input, 
+.section-card textarea,
+.section-card select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccd;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+/* File upload */
+.file-label {
+  display: block;
+  margin: 10px 0 5px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.file-input {
+  padding: 10px;
+  border: 2px dashed #4facfe;
+  border-radius: 8px;
+}
+
+/* Save Button */
+.btn-primary {
+  padding: 12px 30px;
+  background: #4facfe;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background: #00c6fb;
+}

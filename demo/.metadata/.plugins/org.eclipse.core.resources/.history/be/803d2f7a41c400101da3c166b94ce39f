@@ -1,0 +1,11 @@
+package com.example.demo.DTO;
+
+import lombok.Data;
+
+@Data
+public class MedicineDTO {
+    private String name;
+    private String dosage;
+    private String frequency;
+    private int durationDays;
+}
